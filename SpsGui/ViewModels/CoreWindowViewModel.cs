@@ -65,6 +65,11 @@ namespace SpsGui.ViewModels
             }
 
             ApplicationTitle = applicationTitleService.CreateApplicationTitle();
+            string startError = Conductor.PacketScan.StartError;
+            if (startError != null)
+            {
+                PacketScanErrorText = App.Current.Resources["PacketScanDivertStartError"].ToString().Replace("*", startError);
+            }
 
             var initialScreen = new InitialScreenViewModel(steamAppFinder, dialogService);
             initialScreen.ProfileRequested += OnProfileRequested;
@@ -122,6 +127,11 @@ namespace SpsGui.ViewModels
         /// Gets the text shown on the left side of the title area.
         /// </summary>
         public string ApplicationTitle { get; private set; }
+
+        /// <summary>
+        /// Gets the message shown while packets cannot be captured, or null when the capture has started.
+        /// </summary>
+        public string PacketScanErrorText { get; }
 
         /// <summary>
         /// Gets the currently displayed screen view model.
@@ -228,7 +238,7 @@ namespace SpsGui.ViewModels
 
             CurrentProcessName = appInfo.Info.ProcessName;
             CurrentViewModel = new ProfileScreenViewModel(appInfo, monitor, Conductor.PacketScan, dialogService, overlayService);
-            overlayService.Show(appInfo.Info);
+            overlayService.Show(appInfo.Info, errorText: PacketScanErrorText);
         }
 
         private void NotifySteamConsoleOpened()
@@ -248,7 +258,11 @@ namespace SpsGui.ViewModels
                     NotifySteamConsoleOpened();
                 }
 
-                overlayService.Show(gameWindow, App.Current.Resources["SteamConsoleOverlayMessage"].ToString());
+                string closeButton = App.Current.Resources["CloseButton"].ToString();
+                overlayService.Show(
+                    gameWindow,
+                    App.Current.Resources["SteamConsoleOverlayMessage"].ToString().Replace("*", closeButton),
+                    PacketScanErrorText);
                 dialogService.ShowSteamConsoleCommandDialog(Conductor.SteamConsoleCommand);
                 overlayService.Close();
             }

@@ -53,5 +53,25 @@
         </DataTemplate>
     </mah:MetroWindow.Resources>
 
-    <ContentControl Content="{Binding CurrentViewModel}" />
+    <DockPanel>
+        <TextBox DockPanel.Dock="Top"
+                 Text="{Binding PacketScanErrorText, Mode=OneWay}"
+                 IsReadOnly="True"
+                 TextWrapping="Wrap"
+                 Padding="18,8"
+                 BorderThickness="0"
+                 Background="#7A4A00"
+                 Foreground="White">
+            <TextBox.Style>
+                <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding PacketScanErrorText}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBox.Style>
+        </TextBox>
+        <ContentControl Content="{Binding CurrentViewModel}" />
+    </DockPanel>
 </mah:MetroWindow>

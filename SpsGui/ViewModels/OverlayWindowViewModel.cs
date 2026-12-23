@@ -20,10 +20,12 @@ namespace SpsGui.ViewModels
         /// </summary>
         /// <param name="targetWindowInfo">Target window followed by the overlay. Must not be null.</param>
         /// <param name="emptyText">Text shown while there are no overlay rows.</param>
-        public OverlayWindowViewModel(WindowInfo targetWindowInfo, string emptyText)
+        /// <param name="errorText">Text always shown above the rows, or null to show nothing.</param>
+        public OverlayWindowViewModel(WindowInfo targetWindowInfo, string emptyText, string errorText = null)
         {
             TargetWindowInfo = targetWindowInfo ?? throw new ArgumentNullException(nameof(targetWindowInfo));
             EmptyText = emptyText;
+            ErrorText = errorText;
             AppConfig.Instance.PropertyChanged += AppConfig_PropertyChanged;
         }
 
@@ -42,6 +44,16 @@ namespace SpsGui.ViewModels
         /// Gets the text shown while there are no overlay rows.
         /// </summary>
         public string EmptyText { get; }
+
+        /// <summary>
+        /// Gets the text always shown above the rows, or null when there is no error.
+        /// </summary>
+        public string ErrorText { get; }
+
+        public Visibility ErrorTextVisibility
+        {
+            get { return ErrorText == null ? Visibility.Collapsed : Visibility.Visible; }
+        }
 
         public Visibility EmptyTextVisibility
         {

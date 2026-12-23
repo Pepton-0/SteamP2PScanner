@@ -11,6 +11,9 @@ namespace SpsLogic
     /// </summary>
     public interface IPacketScan : IDisposable
     {
+        /// <summary>Reason why packets cannot be captured</summary>
+        string StartError { get; }
+
         bool IsArchiveUsable();
         void Update();
         void Register(ulong netId, string name, ulong id, bool usingRelay = false);

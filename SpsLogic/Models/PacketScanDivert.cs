@@ -129,6 +129,9 @@ namespace SpsLogic
         private IntPtr handle;
         private bool disposed;
 
+        /// <inheritdoc />
+        public string StartError { get; }
+
         public PacketScanDivert()
             : this(AppConfig.PacketPatienceLimitMs)
         {
@@ -152,16 +155,21 @@ namespace SpsLogic
             }
             catch (DllNotFoundException)
             {
-                Logger.Log("WinDivert.dll was not found. Put WinDivert.dll and WinDivert64.sys next to the executable or install WinDivert.", true);
+                StartError = "WinDivert.dll was not found. Put WinDivert.dll and WinDivert64.sys next to the executable or install WinDivert.";
             }
             catch (BadImageFormatException)
             {
-                Logger.Log("WinDivert.dll architecture does not match this process.", true);
+                StartError = "WinDivert.dll architecture does not match this process.";
             }
 
-            if (handle == IntPtr.Zero || handle == InvalidHandleValue)
+            if (StartError == null && (handle == IntPtr.Zero || handle == InvalidHandleValue))
             {
-                Logger.Log("WinDivertOpen failed: " + CreateLastWin32ErrorMessage(), true);
+                StartError = CreateLastWin32ErrorMessage();
+            }
+
+            if (StartError != null)
+            {
+                Logger.Log("WinDivertOpen failed: " + StartError, true);
             }
 
             receiveTask = Task.Run(() => ReceiveLoop());

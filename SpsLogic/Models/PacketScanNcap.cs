@@ -198,6 +198,12 @@ namespace SpsLogic
             }
         }
 
+        /// <summary>Always null because the constructor throws when the capture cannot start.</summary>
+        public string StartError
+        {
+            get { return null; }
+        }
+
         public bool IsArchiveUsable()
         {
             return false;

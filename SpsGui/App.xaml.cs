@@ -1,4 +1,6 @@
 ﻿#define MVVM_APP
+// Enable to see the UI with fake peers instead of WinDivert.
+//#define DUMMY_PACKET_SCAN
 
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
@@ -43,7 +45,11 @@ namespace SpsGui
                 .AddSingleton<IVersionCheckService, VersionCheckService>()
                 .AddSingleton<ISteamAppFinder, SteamAppFinder>()
                 .AddSingleton<IFindSteamExeService, FindSteamExeService>()
+#if DUMMY_PACKET_SCAN
+                .AddSingleton<IPacketScan, PacketScanDummy>()
+#else
                 .AddSingleton<IPacketScan, PacketScanDivert>()
+#endif
                 .AddTransient<CoreWindowViewModel>()
                 .BuildServiceProvider());
 #else

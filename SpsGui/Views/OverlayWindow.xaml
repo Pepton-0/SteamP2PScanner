@@ -52,6 +52,9 @@
             <Setter Property="FontSize" Value="24" />
             <Setter Property="FontWeight" Value="Bold" />
         </Style>
+        <Style x:Key="OverlayErrorTextStyle" TargetType="TextBlock" BasedOn="{StaticResource OverlayCellTextStyle}">
+            <Setter Property="Foreground" Value="#FBBF24" />
+        </Style>
         <Style x:Key="OverlayDataGridCellStyle" TargetType="DataGridCell">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Padding" Value="0" />
@@ -94,12 +97,17 @@
     <Border Background="Transparent"
             Padding="8"
             CornerRadius="0">
-        <Grid>
+        <StackPanel>
             <TextBlock Text="{Binding EmptyText, Mode=OneWay}"
                        Style="{StaticResource OverlayTitleTextStyle}"
                        MaxWidth="600"
                        TextWrapping="Wrap"
                        Visibility="{Binding EmptyTextVisibility, Mode=OneWay}" />
+            <TextBlock Text="{Binding ErrorText, Mode=OneWay}"
+                       Style="{StaticResource OverlayErrorTextStyle}"
+                       MaxWidth="600"
+                       TextWrapping="Wrap"
+                       Visibility="{Binding ErrorTextVisibility, Mode=OneWay}" />
             <DataGrid ItemsSource="{Binding Profiles, Mode=OneWay}"
                       HorizontalAlignment="Right"
                       Visibility="{Binding TableVisibility, Mode=OneWay}"
@@ -218,6 +226,6 @@
                     </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
-        </Grid>
+        </StackPanel>
     </Border>
 </Window>

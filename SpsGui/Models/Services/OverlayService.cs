@@ -11,7 +11,8 @@ namespace SpsGui.Models.Services
     {
         /// <summary>Shows a new overlay on the target window.</summary>
         /// <param name="message">Shown on the line below the application title while there are no rows.</param>
-        void Show(WindowInfo targetWindowInfo, string message = null);
+        /// <param name="errorText">Shown above the rows for as long as the overlay is open. Null shows nothing.</param>
+        void Show(WindowInfo targetWindowInfo, string message = null, string errorText = null);
 
         void UpdateProfiles(IEnumerable<SpsGui.ViewModels.PingProfileSnapshot> snapshots);
 
@@ -32,7 +33,7 @@ namespace SpsGui.Models.Services
             this.applicationTitleService = applicationTitleService ?? throw new ArgumentNullException(nameof(applicationTitleService));
         }
 
-        public void Show(WindowInfo targetWindowInfo, string message = null)
+        public void Show(WindowInfo targetWindowInfo, string message = null, string errorText = null)
         {
             if (targetWindowInfo == null)
             {
@@ -45,7 +46,8 @@ namespace SpsGui.Models.Services
                 string title = applicationTitleService.CreateApplicationTitle();
                 viewModel = new OverlayWindowViewModel(
                     targetWindowInfo,
-                    message == null ? title : title + Environment.NewLine + message);
+                    message == null ? title : title + Environment.NewLine + message,
+                    errorText);
                 window = new OverlayWindow
                 {
                     DataContext = viewModel

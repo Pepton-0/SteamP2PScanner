@@ -89,6 +89,7 @@
     <Compile Include="Models\Services\FindSteamExeService.cs" />
     <Compile Include="Models\Services\VersionCheckService.cs" />
     <Compile Include="Tests\FindSteamExeServiceDialogTest.cs" />
+    <Compile Include="Tests\PacketScanDummy.cs" />
     <Compile Include="Models\PacketScanBase.cs" />
     <Compile Include="Models\PacketScanNcap.cs" />
     <Compile Include="Models\PacketScanDivert.cs" />
