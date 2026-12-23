@@ -95,9 +95,11 @@
             Padding="8"
             CornerRadius="0">
         <Grid>
-            <TextBlock Text="{Binding ApplicationTitle, Mode=OneWay}"
+            <TextBlock Text="{Binding EmptyText, Mode=OneWay}"
                        Style="{StaticResource OverlayTitleTextStyle}"
-                       Visibility="{Binding EmptyTitleVisibility, Mode=OneWay}" />
+                       MaxWidth="600"
+                       TextWrapping="Wrap"
+                       Visibility="{Binding EmptyTextVisibility, Mode=OneWay}" />
             <DataGrid ItemsSource="{Binding Profiles, Mode=OneWay}"
                       HorizontalAlignment="Right"
                       Visibility="{Binding TableVisibility, Mode=OneWay}"

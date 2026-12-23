@@ -258,7 +258,7 @@ namespace SpsGui
 
             CloseOverlay();
 
-            overlayViewModel = new OverlayWindowViewModel(SelectedWindowRow.Info, applicationTitleService);
+            overlayViewModel = new OverlayWindowViewModel(SelectedWindowRow.Info, applicationTitleService.CreateApplicationTitle());
             overlayWindow = new OverlayWindow
             {
                 DataContext = overlayViewModel

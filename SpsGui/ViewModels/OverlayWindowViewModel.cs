@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using SpsGui.Models.Services;
 using SpsLogic;
 using System;
 using System.Collections.Generic;
@@ -20,16 +19,11 @@ namespace SpsGui.ViewModels
         /// Initializes the overlay view model for a target game window.
         /// </summary>
         /// <param name="targetWindowInfo">Target window followed by the overlay. Must not be null.</param>
-        /// <param name="applicationTitleService">Service used to create empty-overlay title text.</param>
-        public OverlayWindowViewModel(WindowInfo targetWindowInfo, IApplicationTitleService applicationTitleService)
+        /// <param name="emptyText">Text shown while there are no overlay rows.</param>
+        public OverlayWindowViewModel(WindowInfo targetWindowInfo, string emptyText)
         {
             TargetWindowInfo = targetWindowInfo ?? throw new ArgumentNullException(nameof(targetWindowInfo));
-            if (applicationTitleService == null)
-            {
-                throw new ArgumentNullException(nameof(applicationTitleService));
-            }
-
-            ApplicationTitle = applicationTitleService.CreateApplicationTitle();
+            EmptyText = emptyText;
             AppConfig.Instance.PropertyChanged += AppConfig_PropertyChanged;
         }
 
@@ -45,11 +39,11 @@ namespace SpsGui.ViewModels
             new ObservableCollection<PingProfileSnapshot>();
 
         /// <summary>
-        /// Gets the title text shown while there are no overlay rows.
+        /// Gets the text shown while there are no overlay rows.
         /// </summary>
-        public string ApplicationTitle { get; private set; }
+        public string EmptyText { get; }
 
-        public Visibility EmptyTitleVisibility
+        public Visibility EmptyTextVisibility
         {
             get { return Profiles.Count == 0 ? Visibility.Visible : Visibility.Collapsed; }
         }
@@ -126,7 +120,7 @@ namespace SpsGui.ViewModels
                 }
             }
 
-            OnPropertyChanged(nameof(EmptyTitleVisibility));
+            OnPropertyChanged(nameof(EmptyTextVisibility));
             OnPropertyChanged(nameof(TableVisibility));
         }
 

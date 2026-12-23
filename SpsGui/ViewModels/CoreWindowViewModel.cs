@@ -192,7 +192,7 @@ namespace SpsGui.ViewModels
 
             //maybe requesting the command faster than manager resolves
             //the problem that manager cannot load ipc file somehow.
-            RequestManualSteamConsoleCommand(request.IsRequestedByLauncher);
+            RequestManualSteamConsoleCommand(appInfo.Info, request.IsRequestedByLauncher);
 
             ISteamMonitorInterpreter monitor = null;
             try
@@ -238,7 +238,7 @@ namespace SpsGui.ViewModels
                 App.Current.Resources["SteamConsoleNotificationMessage"].ToString());
         }
 
-        private int RequestManualSteamConsoleCommand(bool notifyUser)
+        private int RequestManualSteamConsoleCommand(WindowInfo gameWindow, bool notifyUser)
         {
             int result = Conductor.RequestSteamConsole();
             if (result == 1)
@@ -248,7 +248,9 @@ namespace SpsGui.ViewModels
                     NotifySteamConsoleOpened();
                 }
 
+                overlayService.Show(gameWindow, App.Current.Resources["SteamConsoleOverlayMessage"].ToString());
                 dialogService.ShowSteamConsoleCommandDialog(Conductor.SteamConsoleCommand);
+                overlayService.Close();
             }
             else if(result == -1)
             {
