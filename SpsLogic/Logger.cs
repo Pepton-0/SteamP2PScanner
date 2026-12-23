@@ -14,6 +14,7 @@ namespace SpsLogic
         private const string LogDirectoryName = "logs";
         private const string LogFileNamePrefix = "log-";
         private const string LogFileSearchPattern = LogFileNamePrefix + "*.txt";
+        private static readonly object fileLock = new object();
         private static StreamWriter fs = null;
         private static readonly Stopwatch stopwatch;
 
@@ -161,10 +162,13 @@ namespace SpsLogic
 
             if (leaveToFile)
             {
-                CreateLogFileIfNotExists();
                 string fileLogLine = $"[{timestamp}] {message}";
-                fs.WriteLine(fileLogLine);
-                fs.Close();
+                lock (fileLock)
+                {
+                    CreateLogFileIfNotExists();
+                    fs.WriteLine(fileLogLine);
+                    fs.Close();
+                }
             }
         }
 
